@@ -1,0 +1,6 @@
+<div class="compliance" [title]="'Compliance piano qualità: ' + (valore() | percentuale) + '%'">
+  <div class="barra">
+    <div class="riempimento" [class.sotto-soglia]="sottoSoglia()" [style.width.%]="valore() | percentuale"></div>
+  </div>
+  <span class="testo">{{ valore() | percentuale }}%</span>
+</div>

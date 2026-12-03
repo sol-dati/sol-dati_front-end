@@ -1,0 +1,48 @@
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.griglia {
+  stroke: #eaecf0;
+  stroke-width: 1;
+}
+
+.etichetta-y,
+.etichetta-x {
+  fill: #98a2b3;
+  font-size: 11px;
+}
+
+.etichetta-y {
+  text-anchor: end;
+}
+
+.etichetta-x {
+  text-anchor: middle;
+}
+
+.soglia {
+  stroke: #98a2b3;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.linea {
+  fill: none;
+  stroke: #0069b4;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.punto {
+  fill: #0069b4;
+  stroke: #ffffff;
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.punto.sotto-soglia {
+  fill: #d92d20;
+}

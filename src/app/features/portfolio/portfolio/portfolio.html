@@ -1,0 +1,95 @@
+<main class="page">
+  <section class="portfolio" aria-labelledby="portfolio-title">
+
+    <header class="intestazione">
+      <h1 id="portfolio-title">Portfolio</h1>
+      <p>Visione d'insieme dei progetti analizzati. Seleziona un progetto per vederne le analisi.</p>
+    </header>
+
+    @if (errore()) {
+      <p class="messaggio errore">Impossibile caricare il portafoglio. Riprova più tardi.</p>
+    } @else if (dati(); as d) {
+
+      <div class="sintesi">
+        <div class="riquadro">
+          <span class="etichetta">Progetti analizzati</span>
+          <span class="valore">{{ d.numeroProgetti }}</span>
+        </div>
+        <div class="riquadro">
+          <span class="etichetta">Compliance media</span>
+          <span class="valore">{{ d.complianceMedia != null ? (d.complianceMedia | percentuale) + '%' : '—' }}</span>
+        </div>
+        <div class="riquadro" [class.allarme]="d.sottoSoglia > 0">
+          <span class="etichetta">Sotto soglia ({{ d.soglia | percentuale }}%)</span>
+          <span class="valore">{{ d.sottoSoglia }}</span>
+        </div>
+        <div class="riquadro">
+          <span class="etichetta">Tag da analizzare</span>
+          <span class="valore">{{ d.daAnalizzare }}</span>
+        </div>
+      </div>
+
+      <div class="filtri">
+        <input type="search" class="ricerca" placeholder="Cerca progetto…" aria-label="Cerca progetto"
+               [value]="ricerca()" (input)="ricerca.set($any($event.target).value)" />
+        <label class="solo-sotto-soglia">
+          <input type="checkbox" [checked]="soloSottoSoglia()"
+                 (change)="soloSottoSoglia.set($any($event.target).checked)" />
+          Solo sotto soglia
+        </label>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" [attr.aria-sort]="versoOrdine('projectName')">
+                <button type="button" (click)="ordina('projectName')">Progetto</button>
+              </th>
+              <th scope="col">Ultimo tag</th>
+              <th scope="col" [attr.aria-sort]="versoOrdine('dataUltimaAnalisi')">
+                <button type="button" (click)="ordina('dataUltimaAnalisi')">Ultima analisi</button>
+              </th>
+              <th scope="col" [attr.aria-sort]="versoOrdine('compliance')">
+                <button type="button" (click)="ordina('compliance')">Compliance</button>
+              </th>
+              <th scope="col" [attr.aria-sort]="versoOrdine('variazione')">
+                <button type="button" (click)="ordina('variazione')">Andamento</button>
+              </th>
+              <th scope="col" [attr.aria-sort]="versoOrdine('tagAnalizzati')">
+                <button type="button" (click)="ordina('tagAnalizzati')">Tag analizzati</button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of progetti(); track p.projectName) {
+              <tr class="riga" [class.sotto-soglia]="p.sottoSoglia" tabindex="0"
+                  (click)="apri(p)" (keydown.enter)="apri(p)">
+                <td class="nome">{{ p.projectName }}</td>
+                <td class="tag">{{ p.ultimoTag }}</td>
+                <td>{{ p.dataUltimaAnalisi ? (p.dataUltimaAnalisi | date:'dd/MM/yyyy') : '-' }}</td>
+                <td><app-barra-compliance [valore]="p.compliance" [sottoSoglia]="p.sottoSoglia" /></td>
+                <td>
+                  @if (p.variazione == null) {
+                    <span class="andamento neutro" title="Un solo tag analizzato">—</span>
+                  } @else if (punti(p.variazione) > 0) {
+                    <span class="andamento su"> +{{ punti(p.variazione) }}%</span>
+                  } @else if (punti(p.variazione) < 0) {
+                    <span class="andamento giu"> -{{ punti(p.variazione) }}%</span>
+                  } @else {
+                    <span class="andamento neutro">= 0%</span>
+                  }
+                </td>
+                <td class="numero">{{ p.tagAnalizzati }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6" class="messaggio">Nessun progetto corrisponde ai filtri.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="messaggio">Caricamento…</p>
+    }
+  </section>
+</main>

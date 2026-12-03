@@ -6,7 +6,7 @@ server {
     gzip on;
     gzip_types text/css application/javascript application/json image/svg+xml;
 
-    # rotte Angular: ogni percorso non trovato torna all'applicazione
+    # rotte Angular, ogni percorso non trovato torna all'applicazione
     location / {
         try_files $uri $uri/ /index.html;
     }

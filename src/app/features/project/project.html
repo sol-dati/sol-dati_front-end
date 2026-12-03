@@ -2,6 +2,8 @@
   {{ syncing() ? 'Aggiornamento...' : 'Aggiorna da GitLab' }}
 </button>
 
+<button type="button" class="dashboard-button" routerLink="/fact">visualizza tutte le analisi</button>
+
 <app-project-select [projects]="projects()" [selected]="selectedProjectName()" (projectChange)="onProjectChange($event)" />
 
 @for (a of analisiInCorso(); track a.projectName + '|' + a.tag) {
@@ -26,5 +28,3 @@
     }
   </div>
 }
-
-<button type="button" class="dashboard-button" routerLink="/fact">visualizza tutte le analisi</button>

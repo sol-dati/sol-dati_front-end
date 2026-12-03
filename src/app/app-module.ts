@@ -23,6 +23,10 @@ import { SonarResult } from './features/project/sonar-result/sonar-result';
 import { Fact } from './features/project/fact/fact';
 import { KpiManuali } from './features/project/kpi-manuali/kpi-manuali';
 import { AnalisiDettaglio } from './features/project/analisi-dettaglio/analisi-dettaglio';
+import { PercentualePipe } from './shared/pipes/percentuale-pipe';
+import { BarraCompliance } from './shared/barra-compliance/barra-compliance/barra-compliance';
+import { Portfolio } from './features/portfolio/portfolio/portfolio';
+import { AndamentoCompliance } from './shared/andamento-compliance/andamento-compliance/andamento-compliance';
 
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -46,10 +50,14 @@ const apiCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
     Fact,
     KpiManuali,
     AnalisiDettaglio,
+    PercentualePipe,
+    BarraCompliance,
+    Portfolio,
+    AndamentoCompliance,
   ],
   imports: [BrowserModule, AppRoutingModule],
   providers: [
-    /*provideBrowserGlobalErrorListeners(),
+    provideBrowserGlobalErrorListeners(),
     provideKeycloak({
       config: {
         url: keycloakEnv.url,
@@ -61,12 +69,10 @@ const apiCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
         checkLoginIframe: false,
         pkceMethod: 'S256',
       },
-      providers: [
-        { provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [apiCondition] },
-      ],
+      providers: [{ provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [apiCondition] }],
     }),
     provideHttpClient(withInterceptors([includeBearerTokenInterceptor])),
-  */],
+  ],
   bootstrap: [App],
 })
 export class AppModule {}

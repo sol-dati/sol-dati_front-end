@@ -1,0 +1,22 @@
+<svg [attr.viewBox]="'0 0 ' + w + ' ' + h" role="img"
+     [attr.aria-label]="'Andamento della compliance su ' + punti().length + ' tag analizzati'">
+
+  @for (g of griglia; track g) {
+    <line class="griglia" [attr.x1]="m" [attr.x2]="w - m" [attr.y1]="y(g)" [attr.y2]="y(g)" />
+    <text class="etichetta-y" [attr.x]="m - 8" [attr.y]="y(g) + 4">{{ g * 100 }}%</text>
+  }
+
+  @if (soglia() != null) {
+    <line class="soglia" [attr.x1]="m" [attr.x2]="w - m" [attr.y1]="y(soglia()!)" [attr.y2]="y(soglia()!)" />
+  }
+
+  <polyline class="linea" [attr.points]="linea()" />
+
+  @for (p of punti(); track p.tag.id) {
+    <circle class="punto" [class.sotto-soglia]="p.sottoSoglia" [attr.cx]="p.x" [attr.cy]="p.y" r="5"
+            (click)="selezionato.emit(p.tag.id)">
+      <title>{{ p.tag.tag }}: {{ p.tag.compliance | percentuale }}%</title>
+    </circle>
+    <text class="etichetta-x" [attr.x]="p.x" [attr.y]="h - 12">{{ p.tag.tag }}</text>
+  }
+</svg>

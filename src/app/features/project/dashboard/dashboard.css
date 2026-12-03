@@ -30,17 +30,6 @@
   white-space: nowrap;
 }
 
-.dashboard-header::before {
-  width: 9px;
-  height: 9px;
-  flex: 0 0 9px;
-  margin-right: 11px;
-  background: #a7f3d0;
-  border: 2px solid rgba(255, 255, 255, 0.6);
-  border-radius: 50%;
-  content: "";
-}
-
 .dashboard-body {
   padding: 22px;
 }
@@ -87,7 +76,6 @@
   line-height: 1.4;
   text-transform: uppercase;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .dashboard-item span {
@@ -101,7 +89,6 @@
   overflow-wrap: anywhere;
   word-break: break-word;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
 }
 
 .dashboard-item.full {

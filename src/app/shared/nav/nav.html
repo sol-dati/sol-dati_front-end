@@ -1,16 +1,14 @@
 <nav class="navbar">
-  <div class="navbar-brand">
-    <a routerLink="" class="navbar-brand">
-      <img src="img/logo_sol-dati.png" alt="SOL-DATI" class="brand-logo" />
-    </a>
-    <span class="brand-bracket"></span>
-  </div>
+  <a routerLink="" class="navbar-brand">
+    <img src="img/logo_sol-dati.png" alt="SOL-DATI" class="brand-logo" />
+  </a>
 
   <div class="navbar-links">
-    <a routerLink=""  class="nav-link home-link">HOME</a>
+    <a routerLink="" class="nav-link home-link">HOME</a>
     <a routerLink="/projects" routerLinkActive="active" class="nav-link">PROGETTI</a>
+    <a routerLink="/portfolio" routerLinkActive="active" class="nav-link">PORTFOLIO</a>
     <a routerLink="/profile" routerLinkActive="active" class="nav-link">PROFILO</a>
   </div>
 
-  <button class="logout-btn" >ESCI</button>
+  <button class="logout-btn" type="button" (click)="logout()">ESCI</button>
 </nav>

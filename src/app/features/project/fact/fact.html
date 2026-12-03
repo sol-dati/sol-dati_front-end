@@ -1,4 +1,3 @@
-
 <main class="page">
   <section class="dashboard" aria-labelledby="fact-title">
     <div class="dashboard-body">
@@ -10,7 +9,7 @@
         </div>
 
         <span class="project-count">
-          {{ projects().length }} progetti
+          {{ projects().length }} analisi
         </span>
       </div>
 
@@ -37,24 +36,20 @@
 
           <tbody>
             @for (p of projects(); track p.id) {
-              <tr class="project-row" [class.selected]="expandedId() === p.id" tabindex="0"  
+              <tr class="project-row" [class.selected]="expandedId() === p.id" tabindex="0"
                 [attr.aria-expanded]="expandedId() === p.id" (click)="toggle(p)"
                 (keydown.enter)="toggle(p)" (keydown.space)="$event.preventDefault(); toggle(p)">
-                
-                <td class="project-name"> {{ p.projectName }} </td>
+
+                <td class="project-name">{{ p.projectName }}</td>
                 <td>{{ p.releaseNumber ?? '-' }}</td>
                 <td>{{ p.sprintNumber ?? '-' }}</td>
                 <td class="tag-cell">{{ p.tag }}</td>
-                <td>{{ p.dataUltimaAnalisi ? (p.dataUltimaAnalisi | date:'dd/MM/yyyy HH:mm') : '-' }} </td>
+                <td>{{ p.dataUltimaAnalisi ? (p.dataUltimaAnalisi | date:'dd/MM/yyyy HH:mm') : '-' }}</td>
 
+                <!-- barra condivisa con il Portfolio -->
                 <td class="compliance-cell">
                   @if (p.compliance != null) {
-                    <div class="compliance" [title]="'Compliance piano qualità: ' + percentuale(p.compliance) + '%'">
-                      <div class="compliance-barra">
-                        <div class="compliance-valore" [style.width.%]="percentuale(p.compliance)"></div>
-                      </div>
-                      <span class="compliance-testo">{{ percentuale(p.compliance) }}%</span>
-                    </div>
+                    <app-barra-compliance [valore]="p.compliance" />
                   } @else {
                     -
                   }
@@ -66,15 +61,14 @@
                       Analisi IA
                     </button>
 
-                    <button
-                      class="action-button analisi-vm" type="button" (click)="$event.stopPropagation()">
+                    <button class="action-button analisi-vm" type="button" (click)="$event.stopPropagation()">
                       Analisi VM
                     </button>
                   </div>
                 </td>
               </tr>
 
-               @if (expandedId() === p.id) {
+              @if (expandedId() === p.id) {
                 <tr class="expanded-row">
                   <td colspan="7">
                     <app-analisi-dettaglio [projectId]="p.id" />
