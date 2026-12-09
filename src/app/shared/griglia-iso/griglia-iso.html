@@ -1,0 +1,36 @@
+@if (categorie().length) {
+  <div class="griglia-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="categoria">Categoria</th>
+          @for (t of colonne(); track t.id) {
+            <th>
+              <button type="button" class="tag" (click)="selezionato.emit(t.id)" [title]="'Apri analisi ' + t.tag">
+                {{ t.tag }}
+              </button>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of categorie(); track c) {
+          <tr>
+            <th class="categoria" scope="row">
+                <button type="button" class="tag" [class.attiva]="attiva() === c" (click)="categoriaSelezionata.emit(c)">{{ c }}</button>
+            </th>
+            @for (t of colonne(); track t.id) {
+              @let v = valore(t.id, c);
+              <td [class.critica]="sottoSoglia(v)" [class.ok]="v !== null && !sottoSoglia(v)" [class.vuota]="v === null">
+                {{ v === null ? '—' : (v | percentuale) }}
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="legenda"><span class="box critica"></span> sotto soglia ({{ soglia() | percentuale }}) · clic sul tag per aprire l'analisi</p>
+} @else {
+  <p class="vuota">Nessun dato per categoria.</p>
+}

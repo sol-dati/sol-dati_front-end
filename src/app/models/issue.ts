@@ -9,6 +9,7 @@ export interface IssueKpi {
   sogliaMax: number | null;
   calcCompliance: boolean;
   esito: 'ENTRO' | 'FUORI' | 'NP' | null;
+  severita: string | null;
 }
 
 // kpi violati di una categoria ISO

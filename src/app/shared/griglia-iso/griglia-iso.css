@@ -1,0 +1,55 @@
+.griglia-wrap { 
+    overflow-x: auto; 
+}
+table { 
+    border-collapse: collapse; 
+    font-size: .85rem; 
+    width: 100%; 
+}
+th, td { 
+    padding: .45rem .6rem; 
+    text-align: center; 
+    border: 1px solid #e5e7eb; 
+    white-space: nowrap; 
+}
+th.categoria { 
+    text-align: left; 
+    position: sticky; 
+    left: 0; 
+    background: #fff; 
+}
+.ok { 
+    background: #eef7ee; 
+    color: #1b5e20; 
+}
+.critica { 
+    background: #fdecea; 
+    color: #b71c1c; 
+    font-weight: 600; 
+}
+.vuota { 
+    color: #9ca3af; 
+}
+.tag { 
+    background: none; 
+    border: 0; 
+    cursor: pointer; 
+    color: inherit; 
+    font-weight: 600; 
+    text-decoration: underline; 
+}
+.legenda { 
+    font-size: .8rem; 
+    color: #6b7280; 
+    margin-top: .4rem; 
+}
+.box { 
+    display: inline-block; 
+    width: .8rem; 
+    height: .8rem; 
+    vertical-align: middle;
+    border: 1px solid #e5e7eb; 
+}
+.attiva { 
+    color: #1d4ed8; 
+}

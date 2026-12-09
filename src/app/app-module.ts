@@ -27,6 +27,9 @@ import { PercentualePipe } from './shared/pipes/percentuale-pipe';
 import { BarraCompliance } from './shared/barra-compliance/barra-compliance/barra-compliance';
 import { Portfolio } from './features/portfolio/portfolio/portfolio';
 import { AndamentoCompliance } from './shared/andamento-compliance/andamento-compliance/andamento-compliance';
+import { VariazionePipe } from './shared/pipes/variazione-pipe';
+import { PortfolioDettaglio } from './features/portfolio/portfolio-dettaglio/portfolio-dettaglio/portfolio-dettaglio';
+import { GrigliaIso } from './shared/griglia-iso/griglia-iso';
 
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -54,6 +57,9 @@ const apiCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
     BarraCompliance,
     Portfolio,
     AndamentoCompliance,
+    VariazionePipe,
+    PortfolioDettaglio,
+    GrigliaIso,
   ],
   imports: [BrowserModule, AppRoutingModule],
   providers: [

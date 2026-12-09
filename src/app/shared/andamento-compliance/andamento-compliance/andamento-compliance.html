@@ -17,6 +17,5 @@
             (click)="selezionato.emit(p.tag.id)">
       <title>{{ p.tag.tag }}: {{ p.tag.compliance | percentuale }}%</title>
     </circle>
-    <text class="etichetta-x" [attr.x]="p.x" [attr.y]="h - 12">{{ p.tag.tag }}</text>
   }
 </svg>

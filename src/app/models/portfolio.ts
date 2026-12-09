@@ -11,6 +11,7 @@ export interface PortfolioProgetto {
   sottoSoglia: boolean;
   tagAnalizzati: number;
   storia: ProjectInterface[];
+  variazioneDalPrimo: number | null;
 }
 
 // risposta di get /portfolio
@@ -21,4 +22,14 @@ export interface PortfolioRisposta {
   daAnalizzare: number;
   soglia: number;
   progetti: PortfolioProgetto[];
+}
+
+// % kpi entro soglia per categoria: nome categoria -> quota da 0 a 1
+export interface QuoteCategorie {
+  [categoria: string]: number;
+}
+
+// quote per tag
+export interface QuoteIso {
+  [tagId: string]: QuoteCategorie;
 }

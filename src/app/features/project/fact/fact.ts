@@ -36,7 +36,14 @@ export class Fact implements OnInit {
 
   ngOnInit(): void {
     this.projectService.analizzati().subscribe({
-      next: resp => this.tutti.set(resp),
+        next: resp => {
+          this.tutti.set(resp);
+          //apre il dettaglio di quel tag
+          const tag = Number(this.route.snapshot.queryParamMap.get('tag'));
+          if (tag) {
+            this.expandedId.set(tag);
+          }
+      },
       error: err => console.error('ERRORE PROGETTI:', err),
     });
   }

@@ -7,7 +7,7 @@
     </header>
 
     @if (errore()) {
-      <p class="messaggio errore">Impossibile caricare il portafoglio. Riprova più tardi.</p>
+      <p class="messaggio errore">Impossibile caricare il portfolio. Riprova più tardi.</p>
     } @else if (dati(); as d) {
 
       <div class="sintesi">
@@ -32,11 +32,11 @@
       <div class="filtri">
         <input type="search" class="ricerca" placeholder="Cerca progetto…" aria-label="Cerca progetto"
                [value]="ricerca()" (input)="ricerca.set($any($event.target).value)" />
-        <label class="solo-sotto-soglia">
+        <!--<label class="solo-sotto-soglia">
           <input type="checkbox" [checked]="soloSottoSoglia()"
                  (change)="soloSottoSoglia.set($any($event.target).checked)" />
           Solo sotto soglia
-        </label>
+        </label>-->
       </div>
 
       <div class="table-container">

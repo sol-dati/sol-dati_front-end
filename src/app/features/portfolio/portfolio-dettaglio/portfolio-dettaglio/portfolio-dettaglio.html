@@ -1,0 +1,86 @@
+<main class="page">
+  <a routerLink="/portfolio" class="indietro">Torna al Portfolio</a>
+
+  @if (errore()) {
+    <p class="messaggio errore">Impossibile caricare il progetto. Riprova più tardi.</p>
+  } @else if (progetto(); as p) {
+
+    <header class="intestazione">
+      <h1>{{ p.projectName }}</h1>
+      <p>Ultimo tag {{ p.ultimoTag }} · analizzato il {{ p.dataUltimaAnalisi ? (p.dataUltimaAnalisi | date:'dd/MM/yyyy') : '-' }}</p>
+    </header>
+
+    <div class="sintesi">
+      <div class="riquadro" [class.allarme]="p.sottoSoglia">
+        <span class="etichetta">Compliance ultimo tag</span>
+        <span class="valore">{{ p.compliance | percentuale }}%</span>
+      </div>
+      <div class="riquadro">
+        <span class="etichetta">Rispetto al tag precedente</span>
+        <span class="valore" [class.su]="(p.variazione | variazione).startsWith('+')"
+              [class.giu]="(p.variazione | variazione).startsWith('-')">{{ p.variazione | variazione }}</span>
+      </div>
+      <div class="riquadro">
+        <span class="etichetta">Rispetto al primo tag</span>
+        <span class="valore" [class.su]="(p.variazioneDalPrimo | variazione).startsWith('+')"
+              [class.giu]="(p.variazioneDalPrimo | variazione).startsWith('-')">{{ p.variazioneDalPrimo | variazione }}</span>
+      </div>
+      <div class="riquadro">
+        <span class="etichetta">Tag analizzati</span>
+        <span class="valore">{{ p.tagAnalizzati }}</span>
+      </div>
+    </div>
+
+    <section class="pannello">
+      <h2>Andamento della compliance</h2>
+      <p class="nota">Linea tratteggiata: soglia del {{ soglia() | percentuale }}% · clic su un punto per aprire l'analisi del tag</p>
+      <app-andamento-compliance [storia]="p.storia" [soglia]="soglia()" (selezionato)="apriTag($event)" />
+    </section>
+
+    <section class="pannello">
+      <h2>Categorie ISO nel tempo</h2>
+      <p class="nota">Rosso: categoria sotto la soglia del {{ soglia() | percentuale }}% · clic su un tag per aprire l'analisi, su una categoria per filtrare i KPI qui sotto</p>
+      <app-griglia-iso [storia]="p.storia" [quote]="quoteIso()" [soglia]="soglia()" [attiva]="categoriaFiltro()"
+                       (selezionato)="apriTag($event)" (categoriaSelezionata)="filtraCategoria($event)" />
+    </section>
+
+    <section class="pannello">
+      <h2>KPI fuori soglia · tag {{ p.ultimoTag }}</h2>
+      <p class="nota">
+        @if (categoriaFiltro(); as c) {
+          Solo {{ c }} · <button type="button" class="link" (click)="categoriaFiltro.set(null)">mostra tutti</button>
+        } @else {
+          Dal più grave · "non concorre": fuori soglia ma escluso dal calcolo della compliance · clic su una categoria della griglia per filtrare
+        }
+      </p>
+      <table class="tabella">
+        <thead>
+          <tr><th>KPI</th><th>Categoria</th><th>Valore</th><th>Target</th><th>Severità</th></tr>
+        </thead>
+        <tbody>
+          @for (k of kpiVisibili(); track k.chiave) {
+            <tr>
+              <td>{{ k.nome }}</td>
+              <td>{{ k.isoDescrizione }}</td>
+              <td>{{ k.valore }}</td>
+              <td>{{ target(k) }}</td>
+              <td>
+                {{ k.severita ?? 'Metrica' }}
+                @if (!k.calcCompliance) { <span class="non-concorre">non concorre</span> }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5">Nessun KPI fuori soglia{{ categoriaFiltro() ? ' in questa categoria' : '' }}.</td></tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <a class="pulsante" routerLink="/fact" [queryParams]="{ progetto: p.projectName }">Vedi tutte le analisi del progetto</a>
+
+  } @else if (caricato()) {
+    <p class="messaggio">Progetto non trovato.</p>
+  } @else {
+    <p class="messaggio">Caricamento…</p>
+  }
+</main>

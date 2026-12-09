@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { IsoSintesi } from '../../models/iso-sintesi';
 import { KpiIso } from '../../models/kpi-iso';
-import { IssueSezione } from '../../models/issue';
+import { IssueKpi, IssueSezione } from '../../models/issue';
 import { DimensioneCodice } from '../../models/dimensione-codice';
 
 import { API_URL } from '../config/api-url';
@@ -31,6 +31,10 @@ export class DashboardService {
     // kpi blocker e critical dell'ultima analisi del tag
   issue(projectId: number): Observable<IssueSezione[]> {
     return this.http.get<IssueSezione[]>(`${this.url}/${projectId}/issue`);
+  }
+
+  kpiFuoriSoglia(tagId: number): Observable<IssueKpi[]> {
+    return this.http.get<IssueKpi[]>(`${this.url}/${tagId}/fuori-soglia`);
   }
 
     // file e righe di codice dell'ultima analisi del tag
