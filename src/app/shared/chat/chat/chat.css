@@ -1,0 +1,265 @@
+/* assistente SOL-DATI: colori in variabili, così si allinea al tema dell'app cambiando solo queste righe */
+:host {
+    --chat-primario: #0069b4;;
+    --chat-primario-scuro: #005fa3;;
+    --chat-testo: #111827;
+    --chat-testo-tenue: #6b7280;
+    --chat-bordo: #e5e7eb;
+    --chat-sfondo: #f9fafb;
+    --chat-bolla-utente: #0069b4;;
+    --chat-bolla-bot: #ffffff;
+    --chat-raggio: 14px;
+
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1000;
+    font-family: inherit;
+    color: var(--chat-testo);
+}
+
+.apri {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--chat-primario);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(29, 78, 216, .35);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.apri:hover {
+    background: var(--chat-primario-scuro);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(29, 78, 216, .4);
+}
+
+.pannello-chat {
+    width: 400px;
+    height: 560px;
+    max-height: calc(100vh - 3rem);
+    display: flex;
+    flex-direction: column;
+    background: var(--chat-sfondo);
+    border: 1px solid var(--chat-bordo);
+    border-radius: var(--chat-raggio);
+    box-shadow: 0 20px 50px rgba(17, 24, 39, .18), 0 4px 12px rgba(17, 24, 39, .08);
+    overflow: hidden;
+    animation: apertura .18s ease-out;
+}
+@keyframes apertura {
+    from { opacity: 0; transform: translateY(12px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .85rem 1rem;
+    background: linear-gradient(135deg, var(--chat-primario), var(--chat-primario-scuro));
+    color: #fff;
+}
+header strong {
+    font-size: .95rem;
+    font-weight: 600;
+}
+.contesto {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: .1rem .5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .18);
+    font-size: .75rem;
+}
+.spazio {
+    flex: 1;
+}
+.icona {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.icona:hover {
+    background: rgba(255, 255, 255, .18);
+}
+
+.messaggi {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db transparent;
+}
+.msg {
+    margin: 0;
+    max-width: 85%;
+    padding: .65rem .85rem;
+    border: 1px solid var(--chat-bordo);
+    border-radius: var(--chat-raggio);
+    border-bottom-left-radius: 4px;
+    background: var(--chat-bolla-bot);
+    font-size: .875rem;
+    line-height: 1.5;
+    white-space: pre-line;          
+    overflow-wrap: anywhere;       
+    box-shadow: 0 1px 2px rgba(17, 24, 39, .04);
+}
+.msg.utente {
+    align-self: flex-end;
+    border-color: transparent;
+    border-radius: var(--chat-raggio);
+    border-bottom-right-radius: 4px;
+    background: var(--chat-bolla-utente);
+    color: #fff;
+}
+.msg.attesa {
+    color: var(--chat-testo-tenue);
+    font-style: italic;
+}
+.msg.attesa::after {
+    content: "";
+    display: inline-block;
+    width: 1.2em;
+    text-align: left;
+    animation: puntini 1.2s steps(4, end) infinite;
+}
+@keyframes puntini {
+    0%   { content: ""; }
+    25%  { content: "."; }
+    50%  { content: ".."; }
+    75%  { content: "..."; }
+}
+
+.vuoto {
+    margin: .25rem 0 .5rem;
+    color: var(--chat-testo-tenue);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+.suggerimento {
+    text-align: left;
+    padding: .6rem .8rem;
+    border: 1px solid var(--chat-bordo);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--chat-testo);
+    font-size: .85rem;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.suggerimento:hover {
+    border-color: var(--chat-primario);
+    background: #eff6ff;
+    color: var(--chat-primario);
+}
+
+.invio {
+    display: flex;
+    gap: .5rem;
+    padding: .75rem;
+    border-top: 1px solid var(--chat-bordo);
+    background: #fff;
+}
+.invio input {
+    flex: 1;
+    min-width: 0;
+    padding: .6rem .8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--chat-testo);
+    font: inherit;
+    font-size: .875rem;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.invio input::placeholder {
+    color: #9ca3af;
+}
+.invio input:focus {
+    outline: none;
+    border-color: var(--chat-primario);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, .15);
+}
+.invio input:disabled {
+    background: #f3f4f6;
+}
+.invio button {
+    padding: .6rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--chat-primario);
+    color: #fff;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.invio button:hover:not(:disabled) {
+    background: var(--chat-primario-scuro);
+}
+.invio button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.avviso {
+    margin: 0;
+    padding: 0 .75rem .6rem;
+    background: #fff;
+    color: #9ca3af;
+    font-size: .7rem;
+    text-align: center;
+}
+
+.apri:focus-visible,
+.icona:focus-visible,
+.suggerimento:focus-visible,
+.invio button:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    :host {
+        right: .75rem;
+        bottom: .75rem;
+        left: .75rem;
+    }
+    .pannello-chat {
+        width: 100%;
+        height: calc(100vh - 1.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pannello-chat,
+    .msg.attesa::after {
+        animation: none;
+    }
+    .apri,
+    .apri:hover {
+        transition: none;
+        transform: none;
+    }
+}

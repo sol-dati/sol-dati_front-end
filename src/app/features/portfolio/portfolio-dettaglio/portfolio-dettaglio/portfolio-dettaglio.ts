@@ -79,13 +79,13 @@ export class PortfolioDettaglio {
     this.categoriaFiltro.update(attuale => attuale === c ? null : c);
   }
 
-  // soglie in forma leggibile: "= x", "min – max", "≥ min", "≤ max"
+  // soglie in forma leggibile: "= x", "min – max", " min", "max"
   target(k: IssueKpi): string {
     if (k.sogliaMin != null && k.sogliaMax != null) {
       return k.sogliaMin === k.sogliaMax ? `= ${k.sogliaMin}` : `${k.sogliaMin} – ${k.sogliaMax}`;
     }
-    if (k.sogliaMin != null) return `≥ ${k.sogliaMin}`;
-    if (k.sogliaMax != null) return `≤ ${k.sogliaMax}`;
+    if (k.sogliaMin != null) return ` ${k.sogliaMin}`;
+    if (k.sogliaMax != null) return ` ${k.sogliaMax}`;
     return '—';
   }
 }

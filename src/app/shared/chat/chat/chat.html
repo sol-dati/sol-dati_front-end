@@ -1,0 +1,35 @@
+@if (aperta()) {
+  <section class="pannello-chat" role="dialog" aria-label="Assistente SOL-DATI">
+    <header>
+      <strong>Assistente SOL-DATI</strong>
+      @if (progetto(); as p) { <span class="contesto">· {{ p }}</span> }
+      <span class="spazio"></span>
+      <button type="button" class="icona" (click)="nuova()" title="Nuova conversazione">↺</button>
+      <button type="button" class="icona" (click)="aperta.set(false)" title="Chiudi">✕</button>
+    </header>
+
+    <div class="messaggi">
+      @for (m of messaggi(); track $index) {
+        <p class="msg" [class.utente]="m.ruolo === 'user'">{{ m.testo }}</p>
+      } @empty {
+        <p class="vuoto">Fai una domanda sui dati di qualità{{ progetto() ? ' di ' + progetto() : ' del portfolio' }}.</p>
+        @for (s of suggerimenti; track s) {
+          <button type="button" class="suggerimento" (click)="invia(s)">{{ s }}</button>
+        }
+      }
+      @if (inAttesa()) { <p class="msg attesa">Sto analizzando i dati</p> }
+      <span #fondo></span>
+    </div>
+
+    <form class="invio" (submit)="$event.preventDefault(); invia(campo.value); campo.value = ''">
+      <div class="invio">
+        <input #campo type="text" placeholder="Scrivi una domanda…" [disabled]="inAttesa()" aria-label="Domanda"
+              (keydown.enter)="invia(campo.value); campo.value = ''" />
+        <button type="button" [disabled]="inAttesa()" (click)="invia(campo.value); campo.value = ''">Invia</button>
+      </div>
+    </form>
+    <p class="avviso">Risposte generate da un modello AI sui dati di SOL-DATI</p>
+  </section>
+} @else {
+  <button type="button" class="apri" (click)="aperta.set(true)">Chiedi a SOL-DATI</button>
+}

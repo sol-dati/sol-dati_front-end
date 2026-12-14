@@ -5,6 +5,9 @@ import {
   createInterceptorCondition,
   IncludeBearerTokenCondition,
   INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
+  withAutoRefreshToken,
+  AutoRefreshTokenService,
+  UserActivityService,
 } from 'keycloak-angular';
 import { apiUrl, keycloakEnv } from './core/config/env';
 
@@ -30,6 +33,7 @@ import { AndamentoCompliance } from './shared/andamento-compliance/andamento-com
 import { VariazionePipe } from './shared/pipes/variazione-pipe';
 import { PortfolioDettaglio } from './features/portfolio/portfolio-dettaglio/portfolio-dettaglio/portfolio-dettaglio';
 import { GrigliaIso } from './shared/griglia-iso/griglia-iso';
+import { Chat } from './shared/chat/chat/chat';
 
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -60,24 +64,32 @@ const apiCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
     VariazionePipe,
     PortfolioDettaglio,
     GrigliaIso,
+    Chat,
   ],
   imports: [BrowserModule, AppRoutingModule],
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideKeycloak({
-      config: {
-        url: keycloakEnv.url,
-        realm: keycloakEnv.realm,
-        clientId: keycloakEnv.clientId,
-      },
-      initOptions: {
-        onLoad: 'login-required',
-        checkLoginIframe: false,
-        pkceMethod: 'S256',
-      },
-      providers: [{ provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [apiCondition] }],
-    }),
-    provideHttpClient(withInterceptors([includeBearerTokenInterceptor])),
+  config: {
+    url: keycloakEnv.url,
+    realm: keycloakEnv.realm,
+    clientId: keycloakEnv.clientId
+  },
+  initOptions: {
+    onLoad: 'login-required',
+    checkLoginIframe: false,
+    pkceMethod: 'S256'
+  },
+  // rinnova il token prima che scada, anche a pagina ferma: evita che keycloak-js rifaccia il login (refresh della pagina)
+  features: [
+    withAutoRefreshToken({ onInactivityTimeout: 'none' })
+  ],
+  providers: [
+    AutoRefreshTokenService,
+    UserActivityService,
+    { provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [apiCondition] }
+  ]
+}),
   ],
   bootstrap: [App],
 })
